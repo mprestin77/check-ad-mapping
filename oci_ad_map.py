@@ -4,7 +4,7 @@
 Requires Python 3.9+, the OCI Python SDK (pip install oci), ssh-keygen, and
 an OCI API-key profile. The caller needs shape/image and network discovery,
 instance launch/termination, and console connection/history permissions.
-The compute compartment defaults to the subnet's compartment.
+Specify the probe compute compartment with --compartment-id.
 
 Progress goes to stderr and the report goes to stdout. Cleanup runs even
 after a failed probe. Running the probes can incur OCI charges.
@@ -317,7 +317,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--vcn-id", required=True, help="Existing VCN OCID")
     parser.add_argument("--subnet-id", required=True, help="Existing regional subnet OCID")
-    parser.add_argument("--compartment-id", help="Probe compartment (default: subnet compartment)")
+    parser.add_argument("--compartment-id", required=True, help="OCID of the compute compartment for the probes")
     parser.add_argument("--region", help="OCI region (default: profile region)")
     parser.add_argument("--profile", default="DEFAULT")
     parser.add_argument("--config-file", default="~/.oci/config")
@@ -346,7 +346,7 @@ def main():
         raise ValueError("The subnet is AD-specific. Provide a regional subnet.")
     if subnet.lifecycle_state != "AVAILABLE":
         raise ValueError(f"The subnet is {subnet.lifecycle_state}")
-    compartment = args.compartment_id or subnet.compartment_id
+    compartment = args.compartment_id
     ipv6_only = not (subnet.cidr_block or subnet.ipv4_cidr_blocks)
     identity = oci.identity.IdentityClient(config)
     domains = list_all(identity.list_availability_domains, config["tenancy"])
