@@ -32,12 +32,6 @@ Allow group ADMappingUsers to use virtual-network-family in compartment ProbeSub
 | `use volume-family` in the probe compartment | Covers volume access in Oracle's launch and termination policy. The launch uses an image and its generated boot volume. |
 | `use virtual-network-family` in `ProbeSubnet` | Reads the subnet through `GetSubnet` and grants the subnet and VNIC permissions used to launch and terminate the probes. The VNIC attachment belongs to the instance compartment. |
 
-If the same group also needs to look up the VCN OCID through the API or CLI, grant this discovery permission in the VCN's own compartment.
-
-```text
-Allow group ADMappingUsers to read vcns in compartment SharedVCN
-```
-
 The example uses Oracle's compartment-scoped family grants. It grants more than the individual API permissions used by the script. Use a dedicated probe compartment to scope instance management. The policy principal is the caller. The guest's local IMDSv2 call uses the IMDS header and requires no instance-principal policy or dynamic group.
 
 Oracle's general instance-launch policy also includes `Allow group ADMappingUsers to read app-catalog-listing in tenancy`. This script selects an Oracle Linux platform image through `ListImages` and makes no catalog calls. Oracle's per-operation `LaunchInstance` permissions omit the catalog grant, although its resource-level policy table includes it. Treat the grant as a compatibility option if your launch requires catalog access.
