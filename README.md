@@ -34,8 +34,6 @@ Allow group ADMappingUsers to use virtual-network-family in compartment ProbeSub
 
 The example uses Oracle's compartment-scoped family grants. It grants more than the individual API permissions used by the script. Use a dedicated probe compartment to scope instance management. The policy principal is the caller. The guest's local IMDSv2 call uses the IMDS header and requires no instance-principal policy or dynamic group.
 
-Oracle's general instance-launch policy also includes `Allow group ADMappingUsers to read app-catalog-listing in tenancy`. This script selects an Oracle Linux platform image through `ListImages` and makes no catalog calls. Oracle's per-operation `LaunchInstance` permissions omit the catalog grant, although its resource-level policy table includes it. Treat the grant as a compatibility option if your launch requires catalog access.
-
 References: [OCI instance launch policy](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/commonpolicies.htm), [Core Services IAM permissions](https://docs.oracle.com/en-us/iaas/Content/Identity/Reference/corepolicyreference.htm), and [IAM permissions for listing availability domains](https://docs.oracle.com/en-us/iaas/Content/Identity/policyreference/iampolicyreference.htm).
 
 ## Run
